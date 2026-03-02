@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M7 Hub | Semi TP - Guia Oficial</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #050505;
+            --bg-card: rgba(20, 20, 20, 0.6); /* Transparência para Glassmorphism */
+            --primary: #00b3ff; /* Azul mais vibrante */
+            --primary-dim: rgba(0, 179, 255, 0.1);
+            --secondary: #ff3c3c; /* Vermelho mais vivo */
+            --accent: #ffca28; /* Amarelo Ouro */
+            --text-main: #e0e0e0;
+            --text-muted: #aaaaaa;
+            --font-family: 'Poppins', sans-serif;
+            --glow: 0 0 15px rgba(0, 179, 255, 0.5);
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(at 10% 10%, rgba(0, 179, 255, 0.15) 0px, transparent 50%),
+                radial-gradient(at 90% 90%, rgba(255, 60, 60, 0.08) 0px, transparent 50%);
+            color: var(--text-main);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .main-container {
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* --- Header Estilizado --- */
+        header {
+            text-align: center;
+            padding: 60px 0 40px;
+            position: relative;
+        }
+
+        header h1 {
+            font-weight: 800;
+            font-size: 3rem;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+            margin: 0;
+            background: linear-gradient(135deg, #fff 30%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: titleGlow 4s infinite alternate;
+        }
+
+        header .subtitle {
+            font-weight: 600;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+            margin-top: 5px;
+            opacity: 0.9;
+        }
+
+        @keyframes titleGlow {
+            0%, 100% { text-shadow: 0 0 10px rgba(255,255,255,0.1); }
+            50% { text-shadow: var(--glow); }
+        }
+
+        /* --- Seção de Alerta (Warning) --- */
+        .alert-banner {
+            background: rgba(255, 60, 60, 0.1);
+            border: 1px solid rgba(255, 60, 60, 0.3);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            backdrop-filter: blur(5px);
+        }
+
+        .alert-icon {
+            width: 40px; height: 40px; fill: var(--secondary); flex-shrink: 0;
+        }
+
+        .alert-text strong { color: #fff; font-weight: 700; }
+        .alert-text code {
+            background: rgba(0,0,0,0.3);
+            padding: 3px 6px;
+            border-radius: 4px;
+            color: var(--accent);
+            font-family: monospace;
+        }
+
+        /* --- Grid de Passos --- */
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        /* --- Card Estilo Glassmorphism --- */
+        .step-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 30px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px); /* Efeito de desfoque */
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        /* Linha de destaque no topo do card */
+        .step-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary), transparent);
+            opacity: 0.5;
+        }
+
+        /* Hover Effect */
+        .step-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(0, 179, 255, 0.3);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4), 0 0 15px rgba(0, 179, 255, 0.1);
+        }
+
+        /* Título do Card com Número e Ícone */
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            padding-bottom: 15px;
+        }
+
+        .step-number {
+            font-weight: 800;
+            font-size: 1.2rem;
+            color: var(--bg-dark);
+            background: var(--primary);
+            width: 35px; height: 35px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%;
+            flex-shrink: 0;
+            box-shadow: var(--glow);
+            animation: numberPulse 2s infinite;
+        }
+
+        @keyframes numberPulse {
+            0% { box-shadow: 0 0 0 0 rgba(0, 179, 255, 0.6); }
+            70% { box-shadow: 0 0 0 8px rgba(0, 179, 255, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(0, 179, 255, 0); }
+        }
+
+        .card-icon {
+            width: 24px; height: 24px; fill: var(--text-muted);
+        }
+
+        .step-card h2 {
+            font-weight: 700;
+            font-size: 1.4rem;
+            margin: 0;
+            color: #fff;
+        }
+
+        /* Conteúdo do Card */
+        .card-content p { margin: 0 0 12px; color: var(--text-main); }
+        .card-content ul { padding-left: 18px; margin: 0; color: var(--text-main); }
+        .card-content li { margin-bottom: 8px; }
+        .card-content li b { color: #fff; }
+
+        /* Lista de Funcionalidades Interna */
+        .feature-mini-list {
+            display: flex; flex-direction: column; gap: 10px; margin-top: 15px;
+        }
+
+        .feature-mini-item {
+            background: rgba(255,255,255,0.03);
+            padding: 12px; border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.02);
+        }
+
+        .feature-mini-item strong { color: var(--primary); display: block; font-size: 0.95rem; }
+        .feature-mini-item span { color: var(--text-muted); font-size: 0.85rem; }
+
+        /* --- Dica de Progresso (Steal Bar) --- */
+        .pro-tip {
+            margin-top: 20px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding-top: 10px;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .pro-tip-icon { width: 16px; height: 16px; fill: var(--accent); }
+
+        /* --- Footer --- */
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 40px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        footer p { margin: 5px 0; font-size: 0.85rem; color: var(--text-muted); }
+        footer .discord-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        footer .discord-link:hover { text-shadow: var(--glow); color: #fff; }
+
+        /* --- Responsividade --- */
+        @media (max-width: 768px) {
+            header h1 { font-size: 2.2rem; }
+            .steps-grid { grid-template-columns: 1fr; }
+            .step-card { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="main-container">
+    <header>
+        <h1>M7 HUB SEMI TP</h1>
+        <p class="subtitle">Guia Oficial de Uso</p>
+    </header>
+
+    <div class="alert-banner">
+        <svg class="alert-icon" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+        <div class="alert-text">
+            <strong>Requisito Obrigatório:</strong> Este script exige o item <code>Flying Carpet</code> (Tapete Voador) no inventário. Sem ele, os teleportes falharão.
+        </div>
+    </div>
+
+    <div class="steps-grid">
+        
+        <div class="step-card">
+            <div class="card-header">
+                <div class="step-number">1</div>
+                <svg class="card-icon" viewBox="0 0 24 24"><path d="M5 3l14 9-14 9V3z"/></svg>
+                <h2>Execução</h2>
+            </div>
+            <div class="card-content">
+                <p>1. Abra seu executor de scripts (Solara, Wave, JJSploit, etc).</p>
+                <p>2. Copie o código completo do script M7 Hub.</p>
+                <p>3. Cole no editor do executor e clique em <b>Execute</b>.</p>
+                <p><b>Nota:</b> Seu personagem resetará automaticamente na primeira execução para aplicar as configurações de rede (Flags).</p>
+            </div>
+        </div>
+
+        <div class="step-card">
+            <div class="card-header">
+                <div class="step-number">2</div>
+                <svg class="card-icon" viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.21.07-.47-.12-.61l-2.01-1.58zM12 15.5c-1.93 0-3.5-1.57-3.5-3.5s1.57-3.5 3.5-3.5 3.5 1.57 3.5 3.5-1.57 3.5-3.5 3.5z"/></svg>
+                <h2>Recursos</h2>
+            </div>
+            <div class="card-content">
+                <p>Ative/Desative as funções principais no painel:</p>
+                <div class="feature-mini-list">
+                    <div class="feature-mini-item">
+                        <strong>Half TP</strong>
+                        <span>Ativa o teleporte automático ao segurar interação (E).</span>
+                    </div>
+                    <div class="feature-mini-item">
+                        <strong>Auto Potion</strong>
+                        <span>Usa a Giant Potion automaticamente após o TP.</span>
+                    </div>
+                    <div class="feature-mini-item">
+                        <strong>Speed After Steal</strong>
+                        <span>Boost de velocidade logo após roubar um animal.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="step-card">
+            <div class="card-header">
+                <div class="step-number">3</div>
+                <svg class="card-icon" viewBox="0 0 24 24"><path d="M20.5 3l-.16.03L15 5.1 9 3 3.36 4.9c-.21.07-.36.25-.36.48V20.5c0 .28.22.5.5.5l.16-.03L9 18.9l6 2.1 5.64-1.9c.21-.07.36-.25.36-.48V3.5c0-.28-.22-.5-.5-.5zM15 19l-6-2.11V5l6 2.11V19z"/></svg>
+                <h2>Teleportes</h2>
+            </div>
+            <div class="card-content">
+                <p>Use o menu dropdown <b>"TP TO SPOT"</b> ou os botões inferiores:</p>
+                <ul>
+                    <li><b>Spot 1 & 2:</b> Pontos seguros para entrega.</li>
+                    <li><b>Auto TP Left/Right:</b> Automatiza a ida ao animal e volta à base.</li>
+                </ul>
+                <div class="pro-tip">
+                    <svg class="pro-tip-icon" viewBox="0 0 24 24"><path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7zm2.85 11.1l-.85.6V16h-4v-1.3l-.85-.6C7.8 13.15 7 11.15 7 9c0-2.76 2.24-5 5-5s5 2.24 5 5c0 2.15-.8 4.15-2.15 5.1z"/></svg>
+                    A barra azul no GUI indica o progresso do roubo. O TP ocorre em 73%.
+                </div>
+            </div>
+        </div>
+
+        <div class="step-card">
+            <div class="card-header">
+                <div class="step-number">4</div>
+                <svg class="card-icon" viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+                <h2>ESP Visual</h2>
+            </div>
+            <div class="card-content">
+                <p>O script desenha caixas neon no mundo do jogo para guiar você:</p>
+                <ul>
+                    <li>Caixas <b>Pretas/Neon</b> com bordas brancas indicam locais de TP e Standing.</li>
+                    <li>As etiquetas flutuantes (Labels) mostram o nome do local (ex: "Standing 1").</li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>Open sourced by <b>M7 Hub</b></p>
+        <p>Acesse o servidor: <a href="https://discord.gg/QupGU72HCd" class="discord-link" target="_blank">discord.gg/QupGU72HCd</a></p>
+    </footer>
+</div>
+
+</body>
+</html>
